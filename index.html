@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="description" content="Audio-first dictation flashcards for kids." />
+
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+
+    <title>Flashcards</title>
+  </head>
+  <body>
+    <header class="header">
+      <div class="header__title">Flashcards</div>
+      <nav class="tabs" aria-label="Views">
+        <button class="tab tab--active" id="tabCreate" type="button">Create</button>
+        <button class="tab" id="tabPractice" type="button">Practice</button>
+      </nav>
+    </header>
+
+    <main class="main">
+      <section id="createView" class="view" aria-label="Create cards">
+	        <div class="card">
+	          <h2 class="card__title">Create a card</h2>
+
+	          <div class="field">
+	            <label class="field__label" for="deckSelectCreate">Deck</label>
+	            <div class="row row--wrap">
+	              <select id="deckSelectCreate" class="select"></select>
+	              <button id="newDeckBtn" type="button" class="btn btn--ghost">New deck</button>
+	            </div>
+	          </div>
+	
+	          <div class="field">
+	            <div class="field__label">Audio (front)</div>
+	            <div class="row">
+              <button id="recordBtn" type="button" class="btn btn--primary">Start recording</button>
+              <button id="playRecordingBtn" type="button" class="btn" disabled>Play</button>
+              <span id="recordingStatus" class="muted" role="status">Not recording</span>
+            </div>
+            <p id="audioSupportHint" class="hint" hidden>
+              Audio recording is not supported in this browser. Try updating iOS or using Safari.
+            </p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="answerText">Answer text (back)</label>
+            <textarea
+              id="answerText"
+              class="textarea"
+              rows="3"
+              placeholder="Type the Chinese characters (optional if you attach a photo)"
+              inputmode="text"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+            ></textarea>
+          </div>
+
+	          <div class="field">
+	            <label class="field__label" for="answerPhoto">Answer photo (back)</label>
+	            <div class="row row--wrap">
+	              <button id="takePhotoBtn" type="button" class="btn">Take photo</button>
+	              <span class="muted">or</span>
+	              <input id="answerPhoto" class="file" type="file" accept="image/*" capture="environment" />
+	            </div>
+	            <div class="preview" id="photoPreviewWrap" hidden>
+	              <img id="photoPreview" class="preview__img" alt="Answer photo preview" />
+	              <button id="removePhotoBtn" type="button" class="btn btn--ghost">Remove photo</button>
+	            </div>
+	          </div>
+
+          <div class="row row--end">
+            <button id="saveCardBtn" type="button" class="btn btn--primary" disabled>Save card</button>
+          </div>
+
+          <p id="createError" class="error" role="alert" hidden></p>
+        </div>
+
+        <div class="card">
+          <div class="row row--space">
+            <h2 class="card__title">Your cards</h2>
+            <button id="refreshCardsBtn" type="button" class="btn btn--ghost">Refresh</button>
+          </div>
+          <div id="cardsList" class="list" aria-live="polite"></div>
+        </div>
+      </section>
+
+	      <section id="practiceView" class="view" aria-label="Practice cards" hidden>
+	        <div class="card">
+	          <div class="row row--space row--wrap">
+	            <h2 class="card__title">Practice</h2>
+	            <div class="row row--wrap">
+	              <label class="srOnly" for="deckSelectPractice">Deck</label>
+	              <select id="deckSelectPractice" class="select" aria-label="Deck"></select>
+	              <span id="practiceMeta" class="muted"></span>
+	              <button id="reshuffleBtn" type="button" class="btn btn--ghost">Reshuffle</button>
+	            </div>
+	          </div>
+
+          <div id="practiceEmpty" class="empty" hidden>
+            No cards yet. Create one first.
+          </div>
+
+          <div id="practiceCard" class="practice" hidden>
+            <div class="practice__front">
+              <button id="practicePlayBtn" type="button" class="btn btn--primary btn--big">Play audio</button>
+              <p class="hint">Write the answer on paper, then flip.</p>
+            </div>
+            <div class="practice__actions row row--space row--wrap">
+              <button id="flipBtn" type="button" class="btn">Flip</button>
+              <button id="nextBtn" type="button" class="btn btn--primary">Next</button>
+            </div>
+
+            <div id="answerWrap" class="answer" hidden>
+              <div id="answerTextOut" class="answer__text"></div>
+              <img id="answerImgOut" class="answer__img" alt="Answer image" hidden />
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <audio id="sharedAudio" preload="none"></audio>
+    <div id="cameraOverlay" class="overlay" hidden aria-modal="true" role="dialog" aria-label="Camera">
+      <div class="overlay__sheet">
+        <div class="row row--space row--wrap">
+          <div class="overlay__title">Take photo</div>
+          <button id="closeCameraBtn" type="button" class="btn btn--ghost">Close</button>
+        </div>
+        <video id="cameraVideo" class="camera" autoplay playsinline></video>
+        <canvas id="cameraCanvas" class="camera" hidden></canvas>
+        <div class="row row--space row--wrap">
+          <button id="capturePhotoBtn" type="button" class="btn btn--primary">Capture</button>
+          <button id="usePhotoBtn" type="button" class="btn" disabled>Use photo</button>
+        </div>
+        <p class="hint">If you don’t see the camera, make sure you’re on HTTPS and allow camera access.</p>
+      </div>
+    </div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
